@@ -15,7 +15,7 @@ lint_code:
     - npm run lint
 
 unit_test:
-  stage:test
+  stage: test
   script:
     - npm ci
     - npm run test:junit
@@ -30,7 +30,7 @@ build_test:
     - npm run build
     - test -f dist/index.html
   artifacts:
-    path:
+    paths:
       - dist/
 
 deploy_web:
