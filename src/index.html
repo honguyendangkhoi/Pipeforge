@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitLab CI/CD Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <nav class="navbar">
+    <div class="logo">⚡ Pipeline<span>Lab</span></div>
+    <button id="themeToggle" class="btn-ghost" aria-label="Đổi giao diện">☀️ Sáng</button>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="status-pill">
+        <span class="dot"></span>
+        Pipeline Deployed Successfully
+      </div>
+      <h1>Website Deploy Tự Động Qua <span class="gradient-text">GitLab CI/CD</span></h1>
+      <p class="subtitle">
+        Mỗi lần bạn <code>git push</code>, GitLab Runner sẽ tự động chạy kiểm thử, đóng gói file tĩnh và cập nhật trang này.
+      </p>
+      <div class="actions">
+        <button id="pingBtn" class="btn-primary">🚀 Test Tương Tác</button>
+        <a href="#pipeline-info" class="btn-secondary">Xem luồng CI/CD</a>
+      </div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </section>
+
+    <section class="meta-bar">
+      <div class="meta-item">
+        <span class="meta-label">Commit Version</span>
+        <strong class="meta-value" id="buildVersion">__BUILD_VERSION__</strong>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Thời gian Build</span>
+        <strong class="meta-value" id="buildTime">__BUILD_TIME__</strong>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Trạng thái</span>
+        <strong class="meta-value status-ok">● Online</strong>
+      </div>
+    </section>
+
+    <section id="pipeline-info" class="grid">
+      <article class="card">
+        <div class="card-step">01 · TEST</div>
+        <h3>Kiểm thử tự động</h3>
+        <p>Kiểm tra đủ file nguồn, cấu trúc HTML hợp lệ trước khi cho phép build. Nếu lỗi, pipeline tự dừng.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-step">02 · BUILD</div>
+        <h3>Đóng gói Artifact</h3>
+        <p>Tự động gắn mã <code>CI_COMMIT_SHORT_SHA</code> và timestamp vào trang web rồi xuất ra thư mục <code>public/</code>.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-step">03 · DEPLOY</div>
+        <h3>Phát hành lên Web</h3>
+        <p>Đẩy artifact từ bước build lên môi trường chạy thực tế chỉ khi code nằm trên nhánh mặc định.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Built with pure HTML, CSS &amp; JS · Automated by GitLab CI/CD
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

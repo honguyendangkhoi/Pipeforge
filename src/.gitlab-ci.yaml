@@ -1,0 +1,43 @@
+default: 
+  image: node:22-alpine
+  before_script:
+    - apk add curl
+
+stages:
+  - test
+  - build
+  - deploy
+
+lint_code:
+  stage: test
+  script: 
+    - npm ci
+    - npm run lint
+
+unit_test:
+  stage:test
+  script:
+    - npm ci
+    - npm run test:junit
+  artifacts:
+    when: always
+    reports:        
+      junit: junit.xml
+
+build_test:
+  stage: build
+  script:
+    - npm run build
+    - test -f dist/index.html
+  artifacts:
+    path:
+      - dist/
+
+deploy_web:
+  stage: deploy
+  script: 
+    - ls -la dist
+    - echo "Pass"
+  rules:
+    0:
+      if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
