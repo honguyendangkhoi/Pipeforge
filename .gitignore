@@ -1,5 +1,6 @@
-# Local Netlify folder
-.netlify
-
-.netlify/
+node_modules/
 dist/
+.netlify/
+junit.xml
+deploy.json
+deploy.env
