@@ -1,24 +1,27 @@
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 
-const srcDir = path.join(__dirname, 'src');
-const outDir = path.join(__dirname, 'public');
+const rootDir = path.resolve(__dirname, '..');
+const srcDir = path.join(rootDir, 'src');
+const outDir = path.join(rootDir, 'dist');
 
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
-// Lấy mã commit từ biến môi trường có sẵn của GitLab CI
 const version = process.env.CI_COMMIT_SHORT_SHA || 'local-dev';
 const buildTime = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
 
 for (const file of fs.readdirSync(srcDir)) {
-  let content = fs.readFileSync(path.join(srcDir, file), 'utf8');
+  const srcPath = path.join(srcDir, file);
+  if (fs.statSync(srcPath).isDirectory()) continue;
+
+  let content = fs.readFileSync(srcPath, 'utf8');
   if (file === 'index.html') {
     content = content
       .replace(/__BUILD_VERSION__/g, version)
       .replace(/__BUILD_TIME__/g, buildTime);
   }
-  fs.writeFileSync(path.join(outDir, file), content);
+  fs.writeFileSync(path.join(outDir, file), content, 'utf8');
 }
 
-console.log(`✅ Build xong ra thư mục public/ | Version: ${version} | Time: ${buildTime}`);
+console.log(`Build xong -> dist/ | Version: ${version} | Time: ${buildTime}`);

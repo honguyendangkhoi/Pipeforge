@@ -1,16 +1,19 @@
-const fs = require('fs');
-const assert = require('assert');
-const path = require('path');
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
-const requiredFiles = ['index.html', 'style.css', 'app.js'];
+const rootDir = path.resolve(__dirname, '..');
 
-for (const file of requiredFiles) {
-  const filePath = path.join(__dirname, 'src', file);
-  assert.ok(fs.existsSync(filePath), `Thiếu file bắt buộc: src/${file}`);
-}
+test('Đủ 3 file nguồn trong thư mục src/', () => {
+  for (const file of ['index.html', 'style.css', 'app.js']) {
+    const filePath = path.join(rootDir, 'src', file);
+    assert.equal(fs.existsSync(filePath), true, `Thiếu file src/${file}`);
+  }
+});
 
-const html = fs.readFileSync(path.join(__dirname, 'src', 'index.html'), 'utf8');
-assert.ok(html.includes('<title>'), 'index.html thiếu thẻ <title>');
-assert.ok(html.includes('__BUILD_VERSION__'), 'index.html thiếu placeholder __BUILD_VERSION__');
-
-console.log('✅ Tất cả unit test cơ bản đều PASS!');
+test('src/index.html có thẻ <title> và placeholder __BUILD_VERSION__', () => {
+  const html = fs.readFileSync(path.join(rootDir, 'src', 'index.html'), 'utf8');
+  assert.ok(html.includes('<title>'), 'Thiếu thẻ <title>');
+  assert.ok(html.includes('__BUILD_VERSION__'), 'Thiếu __BUILD_VERSION__');
+});
