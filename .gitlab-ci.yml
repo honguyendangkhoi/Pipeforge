@@ -39,6 +39,6 @@ deploy_web:
 #    - ls -la dist
 #    - echo "Pass"
      - npm install -g netlify-cli@20.1.1
-     - netlify deploy --dir=dist --prod --site "NETLIFY_SITE_LAB_1_DANG_KHOI_ID" --auth "NETLIFY_AUTH_TOKEN_LAB_1"
+     - netlify deploy --dir=dist --prod --site "$NETLIFY_SITE_LAB_1_DANG_KHOI_ID" --auth "$NETLIFY_AUTH_TOKEN_LAB_1"
 #  rules:
 #    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
