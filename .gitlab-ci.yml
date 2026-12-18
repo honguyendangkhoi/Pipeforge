@@ -10,7 +10,7 @@ stages:
 
 lint_code:
   stage: test
-  script: 
+  script:
     - npm ci
     - npm run lint
 
@@ -21,7 +21,7 @@ unit_test:
     - npm run test:junit
   artifacts:
     when: always
-    reports:        
+    reports:
       junit: junit.xml
 
 build_test:
@@ -36,7 +36,9 @@ build_test:
 deploy_web:
   stage: deploy
   script: 
-    - ls -la dist
-    - echo "Pass"
+#    - ls -la dist
+#    - echo "Pass"
+     - npm install -g netlify-cli@20.1.1
+     - netlify deploy --dir=dist --prod --site "NETLIFY_SITE_LAB_1_DANG_KHOI_ID" --auth "NETLIFY_AUTH_TOKEN_LAB_1"
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
